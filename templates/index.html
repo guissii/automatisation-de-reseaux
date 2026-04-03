@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetAuto | VLAN Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-network-wired"></i>
+                <span>NetAuto</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="nav-item active" data-view="dashboard"><a href="#"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li class="nav-item" data-view="vlans"><a href="#"><i class="fas fa-list"></i> VLANs</a></li>
+                    <li class="nav-item" data-view="settings"><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="audit-status">
+                    <span class="status-indicator"></span>
+                    <span id="global-audit-text">Audit: En attente...</span>
+                </div>
+                <p>Projet Automatisation</p>
+                <small>ENSAF 2026</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="view-title">Tableau de Bord VLAN</h1>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="app-view">
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-ethernet"></i></div>
+                        <div class="stat-info">
+                            <h3>Total VLANs</h3>
+                            <p id="total-vlans">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3>Statut Switch</h3>
+                            <p id="switch-status">Connecté</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-microchip"></i></div>
+                        <div class="stat-info">
+                            <h3>Techno</h3>
+                            <p>RESTCONF</p>
+                        </div>
+                    </div>
+                </section>
+                <div class="welcome-banner glass">
+                    <h2>Bienvenue sur NetAuto</h2>
+                    <p>Système de gestion et d'audit réseau automatisé.</p>
+                </div>
+            </div>
+
+            <!-- VLANs View -->
+            <div id="view-vlans" class="app-view hidden">
+                <section class="vlan-section">
+                    <div class="section-header">
+                        <h2>Gestion des VLANs</h2>
+                        <button id="btn-open-modal" class="btn-primary"><i class="fas fa-plus"></i> Nouveau VLAN</button>
+                    </div>
+                    
+                    <div class="table-container glass">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom du VLAN</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vlan-table-body">
+                                <tr><td colspan="3" class="loading">Chargement...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" class="app-view hidden">
+                <section class="settings-section">
+                    <div class="glass" style="padding: 2rem;">
+                        <h2>Paramètres du Switch</h2>
+                        <div class="setting-item">
+                            <label>Hôte distant:</label>
+                            <span>devnetsandboxiosxec9k.cisco.com</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Protocole:</label>
+                            <span>RESTCONF (YANG/JSON)</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Authentication:</label>
+                            <span>BasicAuth (maha.fadil)</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Right Side - History Table / Audit Trail -->
+        <aside class="audit-sidebar glass">
+            <div class="audit-header">
+                <h3><i class="fas fa-history"></i> Historique d'Audit</h3>
+            </div>
+            <div id="audit-log" class="audit-body">
+                <!-- Les logs seront ajoutés ici -->
+                <div class="audit-entry empty">Initialisation des logs...</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal pour Création/Modification -->
+    <div id="vlan-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Créer un VLAN</h2>
+            <form id="vlan-form">
+                <div class="form-group">
+                    <label for="vlan-id">ID du VLAN</label>
+                    <input type="number" id="vlan-id" name="id" placeholder="Ex: 10" required>
+                </div>
+                <div class="form-group">
+                    <label for="vlan-name">Nom du VLAN</label>
+                    <input type="text" id="vlan-name" name="name" placeholder="Ex: COMPTABILITE" required>
+                </div>
+                <button type="submit" class="btn-submit">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

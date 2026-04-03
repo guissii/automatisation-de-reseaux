@@ -1,0 +1,106 @@
+﻿{
+    "CPU":  [
+                {
+                    "Name":  "chrome",
+                    "CPU":  291.859375,
+                    "WorkingSet":  566779904
+                },
+                {
+                    "Name":  "chrome",
+                    "CPU":  206.921875,
+                    "WorkingSet":  260456448
+                },
+                {
+                    "Name":  "msedgewebview2",
+                    "CPU":  199.390625,
+                    "WorkingSet":  649338880
+                },
+                {
+                    "Name":  "Antigravity",
+                    "CPU":  121,
+                    "WorkingSet":  508252160
+                },
+                {
+                    "Name":  "MsMpEng",
+                    "CPU":  99.859375,
+                    "WorkingSet":  273453056
+                },
+                {
+                    "Name":  "svchost",
+                    "CPU":  99.515625,
+                    "WorkingSet":  13385728
+                },
+                {
+                    "Name":  "System",
+                    "CPU":  92.421875,
+                    "WorkingSet":  1626112
+                },
+                {
+                    "Name":  "msedgewebview2",
+                    "CPU":  68.359375,
+                    "WorkingSet":  161820672
+                },
+                {
+                    "Name":  "chrome",
+                    "CPU":  66.921875,
+                    "WorkingSet":  213479424
+                },
+                {
+                    "Name":  "dwm",
+                    "CPU":  45.984375,
+                    "WorkingSet":  90296320
+                }
+            ],
+    "RAM":  [
+                {
+                    "Name":  "msedgewebview2",
+                    "CPU":  199.390625,
+                    "WorkingSet":  649338880
+                },
+                {
+                    "Name":  "chrome",
+                    "CPU":  291.859375,
+                    "WorkingSet":  566779904
+                },
+                {
+                    "Name":  "chrome",
+                    "CPU":  23.984375,
+                    "WorkingSet":  557121536
+                },
+                {
+                    "Name":  "Antigravity",
+                    "CPU":  121,
+                    "WorkingSet":  508366848
+                },
+                {
+                    "Name":  "chrome",
+                    "CPU":  25.28125,
+                    "WorkingSet":  419188736
+                },
+                {
+                    "Name":  "language_server_windows_x64",
+                    "CPU":  23.75,
+                    "WorkingSet":  346017792
+                },
+                {
+                    "Name":  "Memory Compression",
+                    "CPU":  8.59375,
+                    "WorkingSet":  305582080
+                },
+                {
+                    "Name":  "chrome",
+                    "CPU":  17.640625,
+                    "WorkingSet":  299212800
+                },
+                {
+                    "Name":  "Discord",
+                    "CPU":  27.65625,
+                    "WorkingSet":  287723520
+                },
+                {
+                    "Name":  "MsMpEng",
+                    "CPU":  99.859375,
+                    "WorkingSet":  273453056
+                }
+            ]
+}
